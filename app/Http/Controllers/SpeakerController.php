@@ -7,7 +7,6 @@ use App\Models\Speaker;
 
 class SpeakerController extends Controller
 {
-    // Menampilkan seluruh data speaker
     public function index()
     {
         $speakers = Speaker::all();
@@ -15,13 +14,11 @@ class SpeakerController extends Controller
         return view('speakers.index', compact('speakers'));
     }
 
-    // Menampilkan halaman tambah speaker
     public function create()
     {
         return view('speakers.create');
     }
 
-    // Menyimpan data speaker ke database
     public function store(Request $request)
     {
         $request->validate([
@@ -39,7 +36,6 @@ class SpeakerController extends Controller
             ->with('success', 'Data speaker berhasil ditambahkan!');
     }
 
-    // Menampilkan detail speaker
     public function show(string $id)
     {
         $speaker = Speaker::findOrFail($id);
@@ -47,7 +43,6 @@ class SpeakerController extends Controller
         return view('speakers.show', compact('speaker'));
     }
 
-    // Menampilkan halaman edit speaker
     public function edit(string $id)
     {
         $speaker = Speaker::findOrFail($id);
@@ -55,7 +50,6 @@ class SpeakerController extends Controller
         return view('speakers.edit', compact('speaker'));
     }
 
-    // Memperbarui data speaker
     public function update(Request $request, string $id)
     {
         $speaker = Speaker::findOrFail($id);
@@ -75,7 +69,6 @@ class SpeakerController extends Controller
             ->with('success', 'Data speaker berhasil diperbarui!');
     }
 
-    // Menghapus data speaker
     public function destroy(string $id)
     {
         $speaker = Speaker::findOrFail($id);

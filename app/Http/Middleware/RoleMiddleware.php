@@ -10,12 +10,10 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
-        // Memeriksa apakah pengguna sudah login
         if (!$request->user()) {
             return redirect()->route('login');
         }
 
-        // Memeriksa apakah role pengguna diizinkan
         if (!in_array($request->user()->role, $roles)) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
